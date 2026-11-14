@@ -13,6 +13,18 @@ const subdomains = [
   { label: "cv.ihsanmokhsen.com", href: "https://www.linkedin.com/in/ihsanmokhsen/" }
 ];
 
+const apps = [
+  {
+    name: "mac-everything",
+    href: "https://everything.ihsanmokhsen.com/",
+    platform: "macOS",
+    description: {
+      id: "Cari file di Mac berdasarkan nama, hasil muncul selagi mengetik",
+      en: "Find any file on your Mac by name, results appear as you type"
+    }
+  }
+];
+
 const publications = [
   {
     title:
@@ -38,6 +50,7 @@ const copy = {
     aboutTitle: "Tentang",
     publicationsTitle: "Publikasi",
     publicationLink: "IEEE Xplore",
+    appsTitle: "Aplikasi Offline",
     contactTitle: "Kontak",
     navTitle: "Navigasi",
     menu: "Menu",
@@ -55,6 +68,7 @@ const copy = {
     aboutTitle: "About",
     publicationsTitle: "Publications",
     publicationLink: "IEEE Xplore",
+    appsTitle: "Offline Apps",
     contactTitle: "Contact",
     navTitle: "Navigation",
     menu: "Menu",
@@ -173,12 +187,22 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="publications" className="py-1.5">
+        <section id="publications" className="border-b divider py-1.5">
           <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#86868b]">{t.publicationsTitle}</h2>
           {publications.map((p) => (
             <div key={p.doi} className="mt-1">
               <p className="text-xs leading-snug text-[#1d1d1f] sm:text-sm">{p.title}</p>
               <p className="text-[10px] text-[#86868b]">{p.authors} &middot; <a href={p.url} target="_blank" rel="noreferrer" className="nav-underline text-[#f44a22]">{t.publicationLink}</a></p>
+            </div>
+          ))}
+        </section>
+
+        <section id="apps" className="py-1.5">
+          <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#86868b]">{t.appsTitle}</h2>
+          {apps.map((app) => (
+            <div key={app.href} className="mt-1">
+              <a href={app.href} target="_blank" rel="noreferrer" className="nav-underline text-xs tracking-tight text-[#1d1d1f] hover:text-[#f44a22] sm:text-sm">{app.name}</a>
+              <p className="text-[10px] text-[#86868b]">{app.platform} &middot; {app.description[lang]}</p>
             </div>
           ))}
         </section>
