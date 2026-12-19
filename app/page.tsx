@@ -17,10 +17,24 @@ const apps = [
   {
     name: "mac-everything",
     href: "https://everything.ihsanmokhsen.com/",
+    icon: "/apps/mac-everything.webp",
     platform: "macOS",
     description: {
       id: "Cari file di Mac berdasarkan nama, hasil muncul selagi mengetik",
       en: "Find any file on your Mac by name, results appear as you type"
+    }
+  }
+];
+
+const androidApps = [
+  {
+    name: "KIPAS EnTeTe: Kitong Pung Aset",
+    href: "https://play.google.com/store/apps/details?id=id.bpadntt.profilaset",
+    icon: "/apps/kipas-entete.webp",
+    platform: "Android",
+    description: {
+      id: "Peta aset tanah dan bangunan Pemprov NTT",
+      en: "Map of NTT Provincial Government land and building assets"
     }
   }
 ];
@@ -51,6 +65,7 @@ const copy = {
     publicationsTitle: "Publikasi",
     publicationLink: "IEEE Xplore",
     appsTitle: "Aplikasi Offline",
+    androidAppsTitle: "Aplikasi Android",
     contactTitle: "Kontak",
     navTitle: "Navigasi",
     menu: "Menu",
@@ -69,6 +84,7 @@ const copy = {
     publicationsTitle: "Publications",
     publicationLink: "IEEE Xplore",
     appsTitle: "Offline Apps",
+    androidAppsTitle: "Android Apps",
     contactTitle: "Contact",
     navTitle: "Navigation",
     menu: "Menu",
@@ -197,15 +213,23 @@ export default function Home() {
           ))}
         </section>
 
-        <section id="apps" className="py-1.5">
-          <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#86868b]">{t.appsTitle}</h2>
-          {apps.map((app) => (
-            <div key={app.href} className="mt-1">
-              <a href={app.href} target="_blank" rel="noreferrer" className="nav-underline text-xs tracking-tight text-[#1d1d1f] hover:text-[#f44a22] sm:text-sm">{app.name}</a>
-              <p className="text-[10px] text-[#86868b]">{app.platform} &middot; {app.description[lang]}</p>
-            </div>
-          ))}
-        </section>
+        {[
+          { id: "apps", title: t.appsTitle, items: apps },
+          { id: "android-apps", title: t.androidAppsTitle, items: androidApps }
+        ].map((group, i, groups) => (
+          <section key={group.id} id={group.id} className={`${i < groups.length - 1 ? "border-b divider " : ""}py-1.5`}>
+            <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#86868b]">{group.title}</h2>
+            {group.items.map((app) => (
+              <div key={app.href} className="mt-1 flex items-center gap-2">
+                <img src={app.icon} alt="" width={28} height={28} className="h-7 w-7 shrink-0 rounded-md object-contain" />
+                <div className="min-w-0">
+                  <a href={app.href} target="_blank" rel="noreferrer" className="nav-underline text-xs tracking-tight text-[#1d1d1f] hover:text-[#f44a22] sm:text-sm">{app.name}</a>
+                  <p className="text-[10px] text-[#86868b]">{app.platform} &middot; {app.description[lang]}</p>
+                </div>
+              </div>
+            ))}
+          </section>
+        ))}
       </div>
     </main>
   );
